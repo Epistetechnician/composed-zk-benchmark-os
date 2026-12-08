@@ -1,182 +1,44 @@
-<!-- readme-v2:begin -->
 # Composed ZK Benchmark OS
 
-[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE) ![claims: bounded](https://img.shields.io/badge/claims-bounded%20local-orange)
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+[![Rust Workspace](https://img.shields.io/badge/Rust-workspace-DEA584)](Cargo.toml)
+[![Claims: Bounded Local](https://img.shields.io/badge/claims-Level%201%20local%20only-orange)](#governance-claims-and-non-claims)
 
-> A benchmark operating system for generating ZK workloads from control-flow semantics, mutating them adversarially, replaying them across benchmark/formal/proof backends, and scoring performance separately from soundness evidence.
+> **A semantic benchmark operating system and claim-bounded research monorepo** — generating ZK workloads from control-flow semantics, mutating them adversarially, replaying them across formal and proof backends, and scoring performance strictly separately from soundness evidence.
 
-## Start here
+---
 
-**Question.** Can a zero-knowledge benchmark start from program *meaning*, so that a fast backend accepting an invalid trace scores worse than a slow one that rejects it?
+## Start Here
 
-**Headline result.** A semantic benchmark OS across nine workload families with 14 adversarial mutation classes, local replay, and a ledger discipline in which every claim carries a ceiling. About 80 attempts at Rust-to-Lean extraction with Aeneas ended without a kernel-checked witness; the recorded failures and a fail-closed execution state machine are the product. Interpretability and continual-learning results are summarized in [FINDINGS.md](FINDINGS.md).
+- **Core question:** Can a zero-knowledge benchmark start from program *meaning* so that a fast backend accepting an invalid trace scores worse than a slow backend that rejects it — and can every engineering and scientific claim in a large research program carry an explicit, non-escalating evidence ceiling?
+- **Headline results:**
+  - **Semantic ZK Benchmark OS:** Nine workload families, 14 adversarial mutation classes, local replay, oracle-completeness audits, and fail-closed evidence ledgers — all at Level 1 local deterministic infrastructure.
+  - **Formal-evidence ladder & Aeneas attempts:** ~80 Rust-to-Lean extraction attempts with Aeneas ended without a kernel-checked extracted witness; the lasting products are the recorded failure stops, a handwritten Lean-checked model theorem, a Z3 `unsat` digest-binding check, and a fail-closed execution state machine with a 102-command source ledger.
+  - **Interpretability, Continual Learning & Statebook:** Narrow positive qualifications alongside retained terminal negative results — read **[FINDINGS.md](FINDINGS.md)** and **[RESEARCH.md](RESEARCH.md)** first before diving into the archived slice log below.
+- **What it does not show:** Everything in this repository is **Level 1** local, deterministic infrastructure. There is no official benchmark result, no backend performance superiority claim, no proof of the Rust source, no independent replication, and no live financial or production authority.
 
-**What it does not show.** Everything is Level 1: local, deterministic infrastructure. There is no official benchmark result, no backend performance claim, and no proof of the Rust source. This repository is a very long implementation log; read [FINDINGS.md](FINDINGS.md) and [RESEARCH.md](RESEARCH.md) first.
+### At a Glance
 
-**Reproduce.**
-
-```sh
-cargo test --workspace
-```
-
-## Contents
-
-- [Start here](#start-here)
-- [At a glance](#at-a-glance)
-- [Key findings](#key-findings)
-- [Verification and CI/CD acceptance](#verification-and-cicd-acceptance)
-- [Quick start](#quick-start)
-- [Detailed documentation](#detailed-documentation)
-- [Governance, claims, and non-claims](#governance-claims-and-non-claims)
-- [Security, contributing, license](#security-contributing-license)
-
-## At a glance
-
-| | |
+| Property | Value |
 |---|---|
-| Stack | Rust workspace |
+| Stack | Rust workspace (+ Git LFS for `crates/hsai-agent-admission/src/lib.rs`) |
 | Release stage | Public research release |
-| License | Apache-2.0 (see [LICENSE](LICENSE), [NOTICE](NOTICE)) |
-| Research report | [RESEARCH.md](RESEARCH.md) |
+| Primary reading order | [FINDINGS.md](FINDINGS.md) -> [RESEARCH.md](RESEARCH.md) -> [docs/12-task-list.md](docs/12-task-list.md) |
+| License | Apache-2.0 ([LICENSE](LICENSE), [NOTICE](NOTICE)) |
 | Last full acceptance run | 2026-10-14 |
-| Evidence ceiling | Bounded local replay. Nothing here is independent, benchmark, or production evidence. |
+| Evidence ceiling | **Bounded local replay (Level 1)** — no independent, benchmark, or production evidence |
 
-## Key findings
+---
 
-This is a summary of [RESEARCH.md](RESEARCH.md). Every result is a bounded local or synthetic observation, and negative results are retained rather than retuned away.
+## Quick Start
 
-### Thesis and method
-
-Progress is measured in *claims*, and each claim is bound to an exact state
-slice, a protocol, a custody identity, an independent validation path, and a
-ceiling (Level 0 design note up to Level 6 independently reproduced). Models
-may propose evidence; they cannot approve it, widen their own capabilities,
-modify the evaluator, or promote an update. A benchmark pass is not a proof, a
-local replay is not official benchmark evidence, and a recursion proof is not
-semantic proof.
-
-### Findings
-
-### 1. Semantic benchmark OS (Level 1, local)
-Semantic IR, oracle, deterministic generation across nine families, mutation
-engine (all 14 mutation classes), local replay, evidence ledgers, pack readiness,
-report bundles, audit indexes, soak runner with telemetry, and fail-closed
-promotion and append mechanics. All of it is local deterministic infrastructure:
-no official external benchmark, backend performance claim, or Level 2+ evidence
-has been produced. A distinguishability matrix and an oracle-completeness audit
-show which generated constructs the shipped oracle can and cannot evaluate.
-
-### 2. HSAI gateway and formal-evidence ladder
-- Gateway: a fourteen-case local demo gave one benign acceptance, thirteen unsafe
-  rejections, zero false rejections, and fourteen recomputation agreements.
-- Evidence ladder: candidate, review, handoff, policy, feasibility and
-  eligibility metadata chains were built so that accepted formal evidence stays
-  structurally blocked in the accepted-append path. This is a deliberate result:
-  the system refuses to over-claim.
-- One real local Z3 `unsat` path exists (a tiny digest-binding obligation) and a
-  two-obligation mixed campaign. A production-preimage witness, an
-  implementation-diverse checker (agreement on a golden vector, 18 mutations,
-  opposite set orders, 256 generated cases), and a Lean kernel-checked theorem
-  over a handwritten model of the checker exist, each at
-  `Level1LocalReplayOrLower`. None proves the Rust source, SHA-256, or arbitrary
-  input equivalence.
-- Rust-to-Lean extraction with Aeneas was attempted across roughly 80 phases.
-  Extraction itself ran, but no complete retained, kernel-checked extracted
-  witness exists; the attempts ended in tooling, environment, or execution-
-  protocol stops, each recorded and cleaned up. The lasting product was an
-  execution state machine and a 102-command source ledger that make such
-  attempts fail-closed and auditable. Finding: protocol discipline dominated
-  cost; the formal result remained at the handwritten-model level.
-
-### 3. Statebook (financial semantics, hermetic)
-Exact P1 identity, bounded P2 payoff/residual engine, P3 seven completeness
-reports, a P4 settlement simulator (hard gates, conservative valuation, budgets,
-queue, circuit breakers, hysteresis, recovery), P5-P7 evidence adapters, source
-import and authority preflight, and P8-P22 falsification corpora. All fixtures
-are synthetic; there is no value movement, clearing, or live authority.
-
-### 4. Mechanistic interpretability (Astral, Gemma 3)
-- **Positive, narrow:** Gemma 3 V4 trace qualification passed (pooled NMSE
-  0.0457 against a 0.05 gate; parity, repeat, no-op, intervention reach, event
-  replay and feature stability passed). It is a model/runtime/asset-specific
-  measurement qualification, not a causal-graph or introspection result.
-- **Negative, terminal:** Gemma causal-feature-effects V2 (tune sign agreement
-  0.75 < 0.80; one Holm gate failed; held-out never opened); Astral V42-V46 and
-  V48 (target reliability, localization, measurement invariance,
-  response-anchored and answer-aligned targets, cross-view transport) all ended
-  `NoCandidate`; the
-  program stopped rather than search more layers, wrappers or corpora.
-
-### 5. Continual learning
-- **BillSum LoRA curriculum (V2-V9):** V2/V3 stopped before model load
-  (duplicate sources; tokenizer trailer), V4 hit its wall-clock limit, V5 ran out
-  of MPS memory, V6 failed on an unexpected PEFT file, and **V7 completed**: local
-  assurance `INTERNAL_PASS`, scientific disposition `NoCandidate` (the selected
-  curriculum missed the selected-versus-random ROUGE-L gate).
-- **Plasticity recovery (V1, V2):** `NoCandidate`; the mechanism family is closed.
-- **Recursive update policy:** V1 rejected in review; V2 ran a 64-case synthetic
-  campaign and ended `NoCandidate` (recursive selection lost to random).
-- **Oak Lab V2:** four real panels, powered assessment (target power 0.8074),
-  measured CPU energy, independent validation; no algorithm passed the strict
-  gate. Oak Lab V3-V6 protocols were each rejected at independent review before
-  any execution.
-- **Gemma 3 recirculation / FineWeb H100:** earlier H100 identities were
-  rejected at review; later work is gated on independent signed review.
-- **Aligned holistic monitor (separate repo):** synthetic qualification only.
-
-### Cross-cutting lessons
-
-1. Terminal negative results are the main output; they were kept, not retuned.
-2. Process and tooling failures (setup, identity binding, runtime pins) cost
-   more phases than science failures; recording them as stops, not results,
-   kept claims honest.
-3. Fail-closed refusal to promote evidence is a feature: the accepted-evidence
-   path is intentionally still blocked for formal and Level 2+ claims.
-4. Narrow positive claims (Gemma V4 qualification, Lean-checked model theorem)
-   are the right kind of claim; none was promoted beyond its ceiling.
-
-### What this does not establish
-
-No general alignment, introspection, causal self-modelling, benchmark
-superiority, formal semantic correctness, security, or production readiness; no
-independent replication; no live financial or settlement activity.
-
-### Known issues
-
-- `cargo test --workspace` reports one failure, `repo_preserves_level1_hygiene_boundary`, because `apps/desktop/package.json` is present; it fails on the current trunk independent of this release work.
-- This repository's `AGENTS.md` forbids CI files and package scripts outside authorized slices, so no CI workflow is provided; run the commands above locally.
-- The README is a very long implementation log; this report and the paper are the intended entry points.
-
-## Verification and CI/CD acceptance
-
-This repository intentionally has **no hosted CI workflow**: its governance file (`AGENTS.md`) forbids CI files in the current state. Acceptance is the local gate below, run by the maintainer.
-
-**Gate intent:** Local validation gate defined in `AGENTS.md`; no hosted CI by governance.
-
-**Local acceptance:** the gate below is the acceptance of record. Its last full run and known issue (`repo_preserves_level1_hygiene_boundary` fails on trunk because `apps/desktop/package.json` is present) are listed in [RESEARCH.md](RESEARCH.md) under Known issues.
-
-Run the same gate locally:
+> **Important (Git LFS prerequisite):** `crates/hsai-agent-admission/src/lib.rs` (~10 MB) and model weight extensions (`*.safetensors`, `*.gguf`, `*.pt`) use Git LFS. Run `git lfs install` **before cloning**, or the workspace will contain a pointer file and fail to compile.
 
 ```sh
-cargo fmt --all --check
-cargo clippy --workspace --all-targets -- -D warnings
-cargo test --workspace
-cargo test --workspace --features external-runner
-cargo doc --workspace --no-deps
-```
-
-### Acceptance criteria
-
-- The gate above exits 0 on a clean checkout of the default branch.
-- No claim in this repository exceeds the evidence ceiling stated in [At a glance](#at-a-glance).
-- A failing, skipped, or ignored check is reported as such; it is never reclassified as a pass.
-- Commits to this repository are authored by the maintainer only.
-
-## Quick start
-
-```sh
+git lfs install
 git clone https://github.com/Epistetechnician/composed-zk-benchmark-os.git
 cd composed-zk-benchmark-os
+
 cargo fmt --all --check
 cargo clippy --workspace --all-targets -- -D warnings
 cargo test --workspace
@@ -184,9 +46,54 @@ cargo test --workspace --features external-runner
 cargo doc --workspace --no-deps
 ```
 
-## Detailed documentation
+---
 
-The sections below are the repository's original design and implementation documentation, preserved in full.
+## Summary of Research Programs
+
+Summarized from [RESEARCH.md](RESEARCH.md) and [FINDINGS.md](FINDINGS.md). Progress is measured in **claims** bound to an exact state slice, protocol, custody identity, validation path, and ceiling (Level 0 design note to Level 6 independent reproduction). Models may propose evidence; they never approve it, widen capabilities, modify evaluators, or promote updates.
+
+| Program | Scope | Key Outcome & Ceiling |
+|---|---|---|
+| **1. Semantic Benchmark OS** | Semantic IR, oracle, 9 workload families, 14 adversarial mutation classes, local replay, evidence ledgers, soak telemetry | Complete Level 1 local infrastructure + oracle-completeness audit; no official external benchmark or Level 2+ claim |
+| **2. HSAI Gateway & Formal Ladder** | 14-case local gateway demo, metadata chains, Z3 digest-binding `unsat`, implementation-diverse checker, Lean handwritten model, ~80 Aeneas phases | Gateway: 1 benign accept, 13 unsafe rejects, 0 false rejects, 14 recomputation agreements. Formal path intentionally blocks Level 2+ append; Aeneas ended in recorded tooling/protocol stops (`Level1LocalReplayOrLower`) |
+| **3. Statebook** | Hermetic financial semantics (P1 identity, P2 payoff/residual, P3 completeness, P4 settlement simulator, P5–P7 adapters, P8–P22 falsification corpora) | Synthetic fixtures only; no value movement, clearing, or live authority |
+| **4. Mechanistic Interpretability (Astral, Gemma 3)** | Trace qualification, causal feature effects, target reliability, localization, cross-view transport | **Narrow positive:** Gemma 3 V4 trace qualification passed (pooled NMSE `0.0457` vs `0.05` gate). **Terminal negatives:** Gemma causal-feature-effects V2 (tune sign agreement `0.75 < 0.80`) and Astral V42–V46, V48 all ended `NoCandidate` |
+| **5. Continual Learning** | BillSum LoRA curriculum (V2–V9), plasticity recovery (V1–V2), recursive update policy (V1–V2), Oak Lab (V2–V6), Gemma 3 recirculation / FineWeb H100 | BillSum V2–V6 stopped on setup/runtime gates; **V7** completed (`INTERNAL_PASS`, scientific disposition `NoCandidate` vs random ROUGE-L). Plasticity recovery, recursive policy V2 (64-case synthetic), and Oak Lab V2 all ended `NoCandidate`; Oak Lab V3–V6 rejected at review before execution |
+
+### Cross-Cutting Lessons
+
+1. **Terminal negative results are primary outputs** — kept intact rather than retuned away.
+2. **Process and tooling stops dominated cost** (setup, identity binding, runtime pins); recording them as stops rather than results kept claims honest.
+3. **Fail-closed refusal to promote evidence is a feature** — the accepted-evidence path remains structurally blocked for formal and Level 2+ claims.
+4. **Narrow positive qualifications** (Gemma V4 trace qualification, Lean-checked handwritten model theorem) stay pinned to their exact scope and ceiling.
+
+---
+
+## Verification & Known Issues
+
+This repository intentionally has **no hosted CI workflow**: its governance file ([AGENTS.md](AGENTS.md)) forbids CI files outside authorized slices. The local gate in [Quick Start](#quick-start) is the acceptance gate of record.
+
+- **Known trunk failure:** `cargo test --workspace` reports one pre-existing failure, `repo_preserves_level1_hygiene_boundary`, because `apps/desktop/package.json` is present on trunk (independent of documentation work; tracked in [RESEARCH.md](RESEARCH.md)).
+- **Acceptance rules:** Failing, skipped, or ignored checks are reported accurately and never reclassified as passes. No claim may exceed the stated ceiling. Commits are authored by the maintainer only.
+
+---
+
+## Governance, Claims, and Non-Claims
+
+Work proceeds under named state slices recorded in [AGENTS.md](AGENTS.md). A local pass is **not** independent verification, a benchmark result, a proof of the Rust source, general alignment, introspection, causal self-modeling, security, or production readiness.
+
+- **Security:** Report vulnerabilities per [SECURITY.md](SECURITY.md).
+- **Contributing:** Read [CONTRIBUTING.md](CONTRIBUTING.md) and [AGENTS.md](AGENTS.md) before opening a pull request.
+- **License:** [Apache-2.0](LICENSE) (see [NOTICE](NOTICE) for directory-specific terms).
+
+---
+
+## Full Historical Implementation Log
+
+The repository's original append-only design and slice log is preserved verbatim below for provenance and navigation. For a structured overview, start with [FINDINGS.md](FINDINGS.md) and [RESEARCH.md](RESEARCH.md).
+
+<details>
+<summary>Expand full historical implementation log (archived state slices)</summary>
 
 <!-- readme-v2:detail -->
 
@@ -836,7 +743,7 @@ This is local hermetic authority-preflight regression evidence only. No value mo
   before returning a bundle. The typed metadata registry is descriptor-only;
   an explicit typed factory catalog owns plugin
   construction while metadata serialization remains descriptor-only; the
-  catalog now proves a second pure-data metacognitive plugin through the same
+  catalog now exercises a second pure-data metacognitive plugin through the same
   output-binding path. `PluginCompositionRunner` now composes both the
   metacognitive and Local JSON bundles through explicit nine-slot source-kind
   bindings with digest and identity validation, and the
@@ -3764,7 +3671,7 @@ production-readiness claim, semantic-correctness claim, Level2+ evidence, or
 
 [docs/217-phase-replay-serialization-coverage-audit-notes.md](docs/217-phase-replay-serialization-coverage-audit-notes.md)
 records the bounded audit of the current `zkbench-core` coverage floor at
-`replay/serialization.rs`. The audit confirms the remaining uncovered lines are
+`replay/serialization.rs`. The audit records that the remaining uncovered lines are
 only the two concrete-type `serde_json::to_string_pretty` error closures, while
 the malformed JSON deserializer paths are already exercised. No Rust test was
 added because forcing those serializer failures would require behavior not
@@ -3773,7 +3680,7 @@ exposed by the current public API. The next audit-first coverage target is
 
 [docs/218-phase-external-runner-serialization-coverage-audit-notes.md](docs/218-phase-external-runner-serialization-coverage-audit-notes.md)
 records the matching audit for `external_runner/serialization.rs`. The audit
-confirms the remaining uncovered lines are only concrete-type
+records that the remaining uncovered lines are only concrete-type
 `serde_json::to_string_pretty` serializer error closures, while the malformed
 JSON deserializer paths are already exercised. No Rust test was added because
 forcing those serializer failures would require behavior not exposed by the
@@ -4726,16 +4633,6 @@ the repository-staging commit onward, along with `*.safetensors`, `*.gguf`, and
 will appear as a pointer and the workspace will not build. Earlier history keeps
 the original blobs unchanged so commit hashes and timestamps are preserved.
 
----
-<!-- readme-v2:footer -->
-## Governance, claims, and non-claims
+Fixture-only matched-control boundary package (slices: `astral-neuron-level-causal-lane-v49-boundary`, `caduceus-mechanism-vs-behavior-lane-boundary`, `continual-learning-activation-shape-diagnostic-boundary`, `theseus-neuron-control-instrument-validity-boundary`, `matched-control-validity-fixtures-v1`): docs-first boundaries plus hermetic validator in `tools/matched-control-validity-fixtures-v1/`. No model runs or spend; Level0/Level1 only.
 
-Work proceeds under named state slices recorded in [AGENTS.md](AGENTS.md). The claim ceiling stated above is a hard limit: a local pass is not independent verification, a benchmark result, a proof of the whole system, or a statement about production readiness. See "What this does not establish" in [RESEARCH.md](RESEARCH.md).
-
-## Security, contributing, license
-
-- Report vulnerabilities per [SECURITY.md](SECURITY.md).
-- Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request.
-- Licensed under [Apache-2.0](LICENSE); see [NOTICE](NOTICE).
-
-Fixture-only matched-control boundary package (slices: astral-neuron-level-causal-lane-v49-boundary, caduceus-mechanism-vs-behavior-lane-boundary, continual-learning-activation-shape-diagnostic-boundary, theseus-neuron-control-instrument-validity-boundary, matched-control-validity-fixtures-v1): docs-first boundaries plus hermetic validator in tools/matched-control-validity-fixtures-v1/. No model runs or spend; Level0/Level1 only.
+</details>
