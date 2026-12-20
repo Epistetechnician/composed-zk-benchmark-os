@@ -7,7 +7,7 @@ requires-python = ">=3.12,<3.13"
 dependencies = [
   "concrete-python==2.11.0",
   "numpy>=1.26,<2.0",
-  "setuptools==80.9.0",
+  "setuptools==84.1.0",
 ]
 
 [tool.uv]
