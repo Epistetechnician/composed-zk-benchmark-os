@@ -1,7 +1,7 @@
 {
   "name": "composed-zk-benchmark-os",
   "private": true,
-  "packageManager": "pnpm@10.32.1",
+  "packageManager": "pnpm@10.34.5",
   "privateDecisionModelFheReviewPreparationStateSlices": [
     "private-decision-model-fhe-review-preparation-v1",
     "global-experiment-assurance-lifecycle-v1"
